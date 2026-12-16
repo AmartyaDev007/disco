@@ -1,0 +1,14 @@
+{
+  "name": "disco",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
