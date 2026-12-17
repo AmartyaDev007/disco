@@ -20,6 +20,7 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: {
         projectService: true,
+        tsconfigRootDir: import.meta.dirname,
       },
     },
     rules: {
