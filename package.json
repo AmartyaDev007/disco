@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
+    "dev": "pnpm --filter web --filter api --parallel run dev",
     "dev:web": "pnpm --filter web dev",
     "dev:api": "pnpm --filter api dev"
   },
