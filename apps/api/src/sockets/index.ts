@@ -1,10 +1,9 @@
 import { WebSocketServer, type RawData } from 'ws';
 import type { Server } from 'node:http';
-import { z } from 'zod';
+import { messageSchema } from '@disco/contracts';
 import { messages } from '../db/schema.js';
 import { db } from '../db/index.js';
 
-const messageSchema = z.string().min(1);
 const textDecoder = new TextDecoder();
 export function setupSockets(server: Server) {
   const wss = new WebSocketServer({ server });
