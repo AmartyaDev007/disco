@@ -1,21 +1,48 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { MessageForm } from './components/message-form';
 
 export function App() {
-  const [apiHealth, setApiHealth] = useState('Loading...');
+  const [data, setData] = useState<string[]>([]);
+  const socket = useRef<WebSocket | null>(null);
+
   useEffect(() => {
-    const healthCheck = async () => {
+    const getData = async () => {
       try {
-        const res = await fetch('/api/health');
+        const res = await fetch('api/data');
         if (!res.ok) {
-          throw Error;
+          throw new Error('Error fetching data');
         }
-        setApiHealth('API connection successful');
-      } catch {
-        setApiHealth('Error connecting to the api');
+        const data = await res.json();
+        setData(data);
+      } catch (err) {
+        console.error(err);
       }
     };
-    void healthCheck();
+    void getData();
   }, []);
 
-  return <h1>{apiHealth}</h1>;
+  useEffect(() => {
+    // Create WebSocket connection.
+    socket.current = new WebSocket(`ws://localhost:3000/`);
+
+    socket.current.onopen = () => console.log('connection established');
+    socket.current.addEventListener('message', (event) => {
+      setData((prev) => [...prev, event.data]);
+    });
+    return () => {
+      socket.current?.close();
+      socket.current = null;
+    };
+  }, []);
+
+  return (
+    <div className="flex h-dvh w-full flex-col items-center px-8 py-12">
+      <div className="flex h-full w-xl flex-col justify-between gap-2 rounded-2xl bg-neutral-50 p-4">
+        <div className="flex flex-col overflow-scroll py-4">
+          {data ? data.map((msg, i) => <div key={i}>{msg}</div>) : 'Loading...'}
+        </div>
+        <MessageForm socket={socket} />
+      </div>
+    </div>
+  );
 }

@@ -1,16 +1,14 @@
-import express from 'express';
+import './utils/config.js';
+import './db/index.js';
+import { app } from './app.js';
+import { createServer } from 'node:http';
+import { setupSockets } from './sockets/index.js';
 
 const PORT = 3000;
+export const server = createServer(app);
 
-const app = express();
-app.use(express.json());
+setupSockets(server);
 
-app.get('/api/health', (_req, res) => {
-  res.json({
-    ok: true,
-  });
-});
-
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`success: server running on PORT: ${PORT}`);
 });
