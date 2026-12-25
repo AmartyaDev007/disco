@@ -11,19 +11,19 @@ import { app } from '#/app';
 import { db, pool } from '#/db/index';
 import { messages } from '#/db/schema';
 
+beforeEach(async () => {
+  await db.delete(messages);
+});
+
+afterEach(async () => {
+  await db.delete(messages);
+});
+
+afterAll(async () => {
+  await pool.end();
+});
+
 describe('GET /api/messages', () => {
-  beforeEach(async () => {
-    await db.delete(messages);
-  });
-
-  afterEach(async () => {
-    await db.delete(messages);
-  });
-
-  afterAll(async () => {
-    await pool.end();
-  });
-
   test('returns all message strings', async () => {
     await db
       .insert(messages)
@@ -50,7 +50,9 @@ describe('GET /api/messages', () => {
 
 describe('GET api/messages', () => {
   test('returns all messages', async () => {
-    db.insert(messages).values([{ message: 'hello' }, { message: 'Goodbye' }]);
+    await db
+      .insert(messages)
+      .values([{ message: 'hello' }, { message: 'Goodbye' }]);
 
     const res = await request(app)
       .get('/api/messages')

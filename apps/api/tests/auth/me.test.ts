@@ -46,10 +46,10 @@ describe('GET /api/auth/me', () => {
 
     test('rejects an expired session', async () => {
       await expireSession(token);
-      await request(app)
+      const res = await request(app)
         .get('/api/auth/me')
-        .set('Cookie', sessionCookie(token))
-        .expect(401);
+        .set('Cookie', sessionCookie(token));
+      expect(res.status).toBe(401);
     });
   });
 });
