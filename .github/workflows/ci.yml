@@ -34,3 +34,46 @@ jobs:
 
       - name: Lint
         run: pnpm lint
+
+  api-tests:
+    name: API integration tests
+    runs-on: ubuntu-latest
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:ci@127.0.0.1:5432/disco_test
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: disco_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d disco_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out Repository
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Initialize Test Database
+        env:
+          NODE_ENV: test
+        run: pnpm --filter @disco/api exec drizzle-kit push
+
+      - name: Run API Integration Tests
+        run: pnpm --filter @disco/api test
