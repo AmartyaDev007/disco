@@ -1,4 +1,3 @@
-import './utils/config.js';
 import './db/index.js';
 import { app } from './app.js';
 import { createServer } from 'node:http';

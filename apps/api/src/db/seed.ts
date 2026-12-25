@@ -1,4 +1,3 @@
-import '../utils/config.js';
 import { db, pool } from './index.js';
 import { messages } from './schema.js';
 

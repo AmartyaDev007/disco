@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import { DB_URL } from './src/utils/config.js';
 import { defineConfig } from 'drizzle-kit';
 
 export default defineConfig({
@@ -6,7 +6,7 @@ export default defineConfig({
   schema: './src/db/schema.ts',
   out: './drizzle',
   dbCredentials: {
-    url: process.env.DATABASE_URL!,
+    url: DB_URL,
   },
   verbose: true,
 });
