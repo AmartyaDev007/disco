@@ -49,8 +49,13 @@ describe('POST /api/auth/register', () => {
     { username: 'abc', password: 'abc' },
     { username: 'a'.repeat(12), password: 'a'.repeat(32) },
   ])('accepts credentials at the length limits ($username)', async (body) => {
-    await request(app).post('/api/auth/register').send(body).expect(201);
-    await request(app).post('/api/auth/login').send(body).expect(200);
+    const registerRes = await request(app)
+      .post('/api/auth/register')
+      .send(body);
+    expect(registerRes.status).toBe(201);
+
+    const loginRes = await request(app).post('/api/auth/login').send(body);
+    expect(loginRes.status).toBe(200);
   });
 
   test('rejects a duplicate username', async () => {

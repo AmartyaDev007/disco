@@ -92,16 +92,16 @@ describe('POST /api/auth/logout', () => {
   });
 
   test('rejects malformed JSON and keeps the session', async () => {
-    await request(app)
+    const logoutRes = await request(app)
       .post('/api/auth/logout')
       .set('Cookie', sessionCookie(token))
       .type('json')
-      .send('{')
-      .expect(400);
+      .send('{');
+    expect(logoutRes.status).toBe(400);
 
-    await request(app)
+    const meRes = await request(app)
       .get('/api/auth/me')
-      .set('Cookie', sessionCookie(token))
-      .expect(200);
+      .set('Cookie', sessionCookie(token));
+    expect(meRes.status).toBe(200);
   });
 });
