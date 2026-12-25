@@ -119,7 +119,7 @@ export async function logout(req: Request, res: Response, next: NextFunction) {
     await db
       .delete(sessions)
       .where(eq(sessions.tokenHash, req.session.tokenHash));
-    res.clearCookie('session_id');
+    res.clearCookie('session_token');
     res.sendStatus(204);
   } catch (err) {
     next(err);

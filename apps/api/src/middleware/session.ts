@@ -11,9 +11,7 @@ async function findSession(hashedClientToken: string) {
     .select()
     .from(sessions)
     .where(eq(sessions.tokenHash, hashedClientToken));
-  if (!savedSession) {
-    return;
-  }
+
   return savedSession;
 }
 
@@ -39,8 +37,19 @@ export async function validateSession(
     next(err);
   }
 
-  if (session) {
-    req.session = session;
+  if (!session) {
+    return next();
   }
+
+  if (session.expiresAt.getTime() <= Date.now()) {
+    try {
+      await db.delete(sessions).where(eq(sessions.id, session.id));
+    } catch (err) {
+      next(err);
+    }
+    return next();
+  }
+
+  req.session = session;
   next();
 }
