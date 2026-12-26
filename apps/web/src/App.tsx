@@ -8,7 +8,7 @@ export function App() {
   useEffect(() => {
     const getData = async () => {
       try {
-        const res = await fetch('api/data');
+        const res = await fetch('api/messages');
         if (!res.ok) {
           throw new Error('Error fetching data');
         }

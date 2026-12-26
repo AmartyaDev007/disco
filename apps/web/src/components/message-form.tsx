@@ -1,4 +1,6 @@
 import { useState, type RefObject, type SubmitEvent } from 'react';
+import { Input } from './ui/input';
+import { Button } from '@/components/ui/button';
 
 type MessageFormProps = {
   socket: RefObject<WebSocket | null>;
@@ -20,7 +22,7 @@ export function MessageForm({ socket }: MessageFormProps) {
   return (
     <form onSubmit={handleSubmit} className="flex items-center gap-4">
       <div className="h-full flex-1">
-        <input
+        <Input
           type="text"
           onChange={(e) => {
             setError('');
@@ -32,7 +34,7 @@ export function MessageForm({ socket }: MessageFormProps) {
         {<div className="text-red-500">{error}</div>}
       </div>
 
-      <button type="submit">Submit</button>
+      <Button type="submit">Submit</Button>
     </form>
   );
 }
