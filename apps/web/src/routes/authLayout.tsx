@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
-import { currentUserOptions, useLogout } from '@/lib/auth';
+import { currentUserOptions } from '@/lib/auth';
 
 export const Route = createFileRoute('/_authLayout')({
   component: AuthLayout,

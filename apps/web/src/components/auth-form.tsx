@@ -1,5 +1,5 @@
 import type { SubmitEvent } from 'react';
-import { newUserContract, type NewUser } from '@disco/contracts';
+import { newUserContract } from '@disco/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Link, Navigate } from '@tanstack/react-router';
 import { Wrapper } from '@/components/primitives/wrapper';
@@ -18,7 +18,8 @@ import { currentUserOptions, useSignIn } from '@/lib/auth';
 const { username, password } = newUserContract.shape;
 
 export function AuthForm({ action }: { action: 'login' | 'register' }) {
-  const { data: user, isPending: isCheckingSession } = useQuery(currentUserOptions);  
+  const { data: user, isPending: isCheckingSession } =
+    useQuery(currentUserOptions);
   const { mutate, isPending, error } = useSignIn(action);
 
   const isLogin = action === 'login';
